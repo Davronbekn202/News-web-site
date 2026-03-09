@@ -80,6 +80,7 @@
             color:#555;
             font-size:14px;
         }
+
     </style>
 </head>
 
@@ -91,7 +92,7 @@
 
     <div class="menu">
         <a href="/">Home</a>
-        <a href="/news/">News</a>
+        <a href="{% url 'make-list' %}">Create</a>
         <a href="/about/">About</a>
         <a href="/contact/">Contact</a>
     </div>
@@ -101,13 +102,29 @@
 <div class="container">
 {% for i in news %}
     <div class="card">
-        <img src="{{ i.photo.url }}" alt="">
+
+        {% if i.photo %}
+            <img src="{{ i.photo.url }}" alt="">
+        {% endif %}
+
         <div class="content">
             <h3>{{ i.title }}</h3>
             <p>{{ i.description }}</p>
         </div>
+
+        <a href="{% url 'update-list' i.id %}">update</a>
+        <a href="{% url 'delete-list' i.id %}">delete</a>
+
     </div>
 {% endfor %}
+</div>
+
+
+
+<div>
+    {% block content %}
+
+    {% endblock %}
 </div>
 
 </body>

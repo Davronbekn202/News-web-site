@@ -1,9 +1,10 @@
 from django.db import models
-from django.db.models import CharField,BooleanField,TextField,DateTimeField,ImageField
-# Create your models here.
 class Lite(models.Model):
-    title = CharField(max_length=300)
-    description = TextField()
-    is_active = BooleanField(default=True)
-    date = DateTimeField(auto_now_add=True)
-    photo = ImageField(upload_to='photo/', blank=True, null=True)
+    title = models.CharField(max_length=300)
+    description = models.TextField()
+    is_active = models.BooleanField(default=True)
+    date = models.DateTimeField(auto_now_add=True)
+    photo = models.ImageField(upload_to='photo/', blank=True, null=True)
+
+    def __str__(self):
+        return self.title
